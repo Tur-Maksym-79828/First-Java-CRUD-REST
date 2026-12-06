@@ -40,6 +40,7 @@ Run the tests:
 | POST   | `/api/customers`            | Create a customer                  | 201, 400      |
 | PUT    | `/api/customers/{id}`       | Update a customer                  | 200, 400, 404 |
 | DELETE | `/api/customers/{id}`       | Delete a customer                  | 204, 400, 404 |
+| GET    | `/api/customers/statistics` | Total number of customers and contributor student ID | 200 |
 | GET    | `/api/info`                 | Application information (no authentication) | 200  |
 
 All fields (`firstName`, `lastName`, `email`) are required and `email` must be a valid address.
@@ -65,6 +66,8 @@ curl -i -X PUT http://localhost:8080/api/customers/1 \
 
 curl -i -X DELETE http://localhost:8080/api/customers/1
 
+curl -i http://localhost:8080/api/customers/statistics
+
 curl -i http://localhost:8080/api/info
 ```
 
@@ -73,6 +76,12 @@ Response of `/api/info`:
 ```json
 {"studentId":"79828","applicationName":"First-Java-CRUD-REST","version":"1.0.0"}
 ```
+
+## Pull Requests
+
+This assignment was completed by one person using a second GitHub account, as permitted by the lecturer.
+
+- Statistics endpoint: https://github.com/Tur-Maksym-79828/First-Java-CRUD-REST/pull/1
 
 ## Screenshots
 
@@ -115,3 +124,7 @@ Response of `/api/info`:
 ### Application information (200)
 
 ![Application information (200)](doc/10-info.png)
+
+### Customer statistics (200)
+
+![Customer statistics](doc/11-statistics.png)
